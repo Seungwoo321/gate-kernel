@@ -24,11 +24,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version-file: .node-version
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Update npm for trusted publishing
-        run: npm install -g npm@11.5.2
+      - name: Check bundled npm for trusted publishing
+        run: |
+          npm_version=$(npm --version)
+          echo "npm $npm_version"
+          printf '%s\n' 11.5.1 "$npm_version" | sort -V -C
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
