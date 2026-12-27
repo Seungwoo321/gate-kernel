@@ -299,6 +299,18 @@ export 된다(`{ color?, lang? }`). JSON 을 기본으로 내는 호스트도 �
 | SessionStart 훅 | 게이트 상태를 세션 앞단에 올린다 |
 | Stop 훅 | 판정 대기를 남긴 채 턴을 끝내지 못하게 한다 |
 
+## 개발 및 검증
+
+패키지는 Node.js 20 이상을 지원한다. 개발과 게시에는 [`.node-version`](.node-version)의
+Node.js 26 LTS와 [`package.json`](package.json)의 `packageManager`에 지정한 pnpm 12를 사용한다.
+CI는 Node.js 20, 22에서도 같은 검사를 실행한다.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run verify
+(cd examples && pnpm install --frozen-lockfile && node ../dist/cli.js prove)
+```
+
 ## 설계 근거
 
 왜 이런 형상인지는 [`docs/DESIGN.md`](docs/DESIGN.md).

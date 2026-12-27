@@ -17,7 +17,10 @@ jobs:
       fail-fast: false
       # engines.node 가 >=20 이므로 하한과 현행 LTS 를 둘 다 지킨다.
       matrix:
-        node: [20, 22]
+        include:
+          - node: 20
+          - node: 22
+          - version-file: .node-version # Node 26 LTS
     steps:
       - uses: actions/checkout@v7
 
@@ -26,6 +29,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
+          node-version-file: ${{ matrix.version-file }}
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
